@@ -856,6 +856,16 @@ class ProductForm(forms.ModelForm):
 
 
 class RiderForm(forms.ModelForm):
+    vehicle_type = forms.CharField(
+        required=False,
+        max_length=50,
+        widget=forms.TextInput(attrs={
+            'class': 'w-full rounded-lg border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-stone-100 placeholder-[#a0ac96] focus:border-[#cca43b] focus:outline-none focus:ring-1 focus:ring-[#cca43b]',
+            'placeholder': 'e.g. Motorcycle, Tricycle, Delivery Van',
+            'autocomplete': 'off'
+        })
+    )
+
     class Meta:
         model = Rider
         fields = ['name', 'phone', 'address', 'vehicle_type', 'plate_number', 'license_evidence', 'notes']
@@ -910,6 +920,10 @@ class RiderForm(forms.ModelForm):
         if len(digits) != 11:
             raise forms.ValidationError('Phone number must be 11 digits (e.g. 09123456789).')
         return digits
+
+    def clean_vehicle_type(self):
+        vt = (self.cleaned_data.get('vehicle_type') or '').strip()
+        return vt or 'Motorcycle'
 
     def clean_plate_number(self):
         plate = self.cleaned_data.get('plate_number', '')
@@ -2803,6 +2817,9 @@ def rider_create(request):
 
             # Create or link User account using phone as username
             user = User.objects.filter(username__iexact=phone).first()
+            if user and Rider.objects.filter(user=user).exists():
+                messages.error(request, f'A rider account with phone "{phone}" already exists.')
+                return redirect('sales:rider_list')
             if not user:
                 user = User(
                     username=phone,
@@ -2814,7 +2831,10 @@ def rider_create(request):
                 user.set_password(password)
                 user.save()
             else:
+                user.first_name = name
+                user.phone = phone
                 user.role = User.Role.RIDER
+                user.is_active = True
                 user.set_password(password)
                 user.save()
 
@@ -2829,7 +2849,8 @@ def rider_create(request):
             )
             messages.success(request, f'Rider "{rider.name}" and account ({phone}) created successfully!')
         else:
-            messages.error(request, 'Failed to add rider. Please check the inputs.')
+            err_parts = [f"{field}: {', '.join(errs)}" for field, errs in form.errors.items()]
+            messages.error(request, f'Failed to add rider: {"; ".join(err_parts)}')
     return redirect('sales:rider_list')
 
 
