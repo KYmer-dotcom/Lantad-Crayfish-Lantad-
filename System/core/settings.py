@@ -35,6 +35,8 @@ DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = [
     'https://*.onrender.com',
+    'https://*.lhr.life',
+    'https://*.app.lhr.life',
     'https://lantadcrayfish.tech',
     'https://www.lantadcrayfish.tech',
     'https://*.lantadcrayfish.tech',
@@ -132,7 +134,14 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-if os.environ.get('DATABASE_URL'):
+if os.environ.get('USE_SQLITE') == 'True':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+elif os.environ.get('DATABASE_URL'):
     DATABASES = {
         'default': dj_database_url.config(
             default=os.environ.get('DATABASE_URL'),
@@ -140,7 +149,7 @@ if os.environ.get('DATABASE_URL'):
             conn_health_checks=True,
         )
     }
-elif os.environ.get('USE_SQLITE') != 'True':
+else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -149,13 +158,6 @@ elif os.environ.get('USE_SQLITE') != 'True':
             'PASSWORD': os.environ.get('DB_PASSWORD', 'admin123'),
             'HOST': os.environ.get('DB_HOST', 'localhost'),
             'PORT': os.environ.get('DB_PORT', '5432'),
-        }
-    }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
 
