@@ -77,12 +77,9 @@
                     class="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[#cca43b]/30 bg-[#cca43b]/10 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-bold text-white hover:border-[#cca43b] hover:bg-[#cca43b]/20 transition-all cursor-pointer">
                     <span
                         class="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg bg-[#cca43b] text-[#01140e] font-black text-[11px] sm:text-xs">
-                        {% if customer and customer.name %}{{ customer.name.0|upper }}{% elif user.username %}{{
-                        user.username.0|upper }}{% else %}C{% endif %}
+                        {% if customer and customer.name %}{{ customer.name.0|upper }}{% elif user.username %}{{ user.username.0|upper }}{% else %}C{% endif %}
                     </span>
-                    <span class="text-xs font-bold text-white max-w-[80px] sm:max-w-none truncate">{% if customer and
-                        customer.name %}{{ customer.name }}{% elif user.username %}{{ user.username }}{% else
-                        %}Customer{% endif %}</span>
+                    <span class="text-xs font-bold text-white max-w-[80px] sm:max-w-none truncate">{% if customer and customer.name %}{{ customer.name }}{% elif user.username %}{{ user.username }}{% else %}Customer{% endif %}</span>
                     <svg class="h-3 w-3 text-[#cca43b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
@@ -128,8 +125,7 @@
             <div
                 class="text-[#a0ac96] text-[11px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2 px-1 pt-1">
                 <span>Home</span> &gt; <span>Market</span> &gt; <span
-                    class="featured-species-text text-[#cca43b] truncate">{{
-                    featured_product.species.name|default:"Table"|upper }}</span>
+                    class="featured-species-text text-[#cca43b] truncate">{{ featured_product.species.name|default:"Table"|upper }}</span>
             </div>
 
             <!-- Mobile Hero Product Card -->
@@ -154,8 +150,7 @@
                             class="featured-stock-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-md transition-all pointer-events-auto {% if featured_product and featured_product.quantity_kg > 0 %}bg-[#cca43b]/20 border-[#cca43b]/50 text-[#cca43b]{% else %}bg-rose-500/20 border-rose-500/50 text-rose-400{% endif %} shadow-lg">
                             <span
                                 class="featured-stock-dot w-1.5 h-1.5 rounded-full {% if featured_product and featured_product.quantity_kg > 0 %}bg-[#cca43b]{% else %}bg-rose-400{% endif %}"></span>
-                            <span class="featured-stock-text">{% if featured_product and featured_product.quantity_kg >
-                                0 %}{{ featured_product.quantity_kg|floatformat:0 }} stock available{% else %}Out of
+                            <span class="featured-stock-text">{% if featured_product and featured_product.quantity_kg > 0 %}{{ featured_product.quantity_kg|floatformat:0 }} stock available{% else %}Out of
                                 Stock{% endif %}</span>
                         </span>
                     </div>
@@ -194,8 +189,7 @@
                     <!-- Category / Notes matching PC layout -->
                     <p
                         class="featured-notes-text text-xs text-[#a0ac96] leading-relaxed font-medium border-l-2 border-[#cca43b]/40 pl-3 mt-1.5">
-                        {{ featured_product.notes|default:"One of our premium signatures, bred in our controlled ponds
-                        with organic feeds to ensure maximum flavor and quality." }}
+                        {{ featured_product.notes|default:"One of our premium signatures, bred in our controlled ponds with organic feeds to ensure maximum flavor and quality." }}
                     </p>
                 </div>
 
@@ -220,8 +214,7 @@
                             Piece (pc)</button>
                         <button type="button" onclick="setPricingUnit('kg')"
                             class="btn-unit-kg mobile-btn-unit-kg flex-1 {% if featured_product.price_per_kg <= 0 %}hidden{% endif %} {% if featured_product.unit_price <= 0 and featured_product.price_per_kg > 0 %}bg-[#cca43b] text-[#01140e] font-black shadow-md{% else %}border border-[#cca43b]/30 text-[#a0ac96] font-bold{% endif %} py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-white/5 transition-all cursor-pointer">By
-                            <span class="btn-bulk-unit-text">{{ featured_product.bulk_unit_display|default:'kg'
-                                }}</span></button>
+                            <span class="btn-bulk-unit-text">{{ featured_product.bulk_unit_display|default:'kg' }}</span></button>
                     </div>
                 </div>
 
@@ -230,21 +223,18 @@
                     <p class="text-white font-bold text-xs uppercase tracking-wide">Price:</p>
                     <p class="featured-price-text text-3xl font-black text-[#cca43b] leading-none font-mono">
                         {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
-                        {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2"
-                        }}
+                        {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                         {% else %}₱0{% endif %}
                     </p>
                     <span class="featured-unit-label-text text-xs font-bold text-[#a0ac96]">
-                        {% if featured_product.unit_price > 0 %}/ pc{% elif featured_product.price_per_kg > 0 %}/ {{
-                        featured_product.bulk_unit_display|default:'kg' }}{% else %}/ pc{% endif %}
+                        {% if featured_product.unit_price > 0 %}/ pc{% elif featured_product.price_per_kg > 0 %}/ {{ featured_product.bulk_unit_display|default:'kg' }}{% else %}/ pc{% endif %}
                     </span>
                 </div>
 
                 <!-- Quantity Row matching PC -->
                 <div class="flex items-center justify-between gap-3 pt-1">
                     <p class="featured-quantity-label text-white font-bold text-xs uppercase tracking-wide">
-                        {% if featured_product.unit_price <= 0 and featured_product.price_per_kg> 0 %}Quantity ({{
-                            featured_product.bulk_unit_display|default:'kg' }}):{% else %}Quantity (pcs):{% endif %}
+                        {% if featured_product.unit_price <= 0 and featured_product.price_per_kg > 0 %}Quantity ({{ featured_product.bulk_unit_display|default:'kg' }}):{% else %}Quantity (pcs):{% endif %}
                     </p>
                     <div
                         class="flex items-center bg-black/60 border border-white/20 rounded-xl overflow-hidden h-10 w-28">
@@ -263,8 +253,7 @@
                     <p class="text-white font-bold text-xs uppercase tracking-wide">Total Price:</p>
                     <p class="featured-total-price text-xl font-black text-[#cca43b] leading-none font-mono">
                         {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
-                        {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2"
-                        }}
+                        {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                         {% else %}₱0{% endif %}
                     </p>
                 </div>
@@ -273,13 +262,11 @@
                 <div class="pt-2">
                     <button onclick="openCustomerOrderWithProduct('{{ featured_product.id }}')"
                         class="featured-order-btn w-full bg-[#cca43b] hover:bg-white active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none text-[#01140e] rounded-2xl h-14 sm:h-16 font-black text-sm sm:text-base uppercase tracking-[0.15em] flex items-center justify-between px-6 shadow-xl shadow-[#cca43b]/25 transition-all cursor-pointer"
-                        {% if not featured_product or featured_product.quantity_kg <=0 %}disabled{% endif %}>
-                        <span class="featured-order-text">{% if featured_product and featured_product.quantity_kg > 0
-                            %}Add to Cart{% else %}Out of Stock{% endif %}</span>
+                        {% if not featured_product or featured_product.quantity_kg <= 0 %}disabled{% endif %}>
+                        <span class="featured-order-text">{% if featured_product and featured_product.quantity_kg > 0 %}Add to Cart{% else %}Out of Stock{% endif %}</span>
                         <span class="featured-total-price font-mono font-black text-base sm:text-lg">
                             {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
-                            {% elif featured_product.price_per_kg > 0 %}₱{{
-                            featured_product.price_per_kg|floatformat:"-2" }}
+                            {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                             {% else %}₱0{% endif %}
                         </span>
                     </button>
@@ -298,8 +285,7 @@
                             class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-xl shrink-0 overflow-hidden shadow-inner">
                             {% if 'superworm' in prod.name|lower or prod.icon == 'worm' or prod.icon == 'bug' %}🪱
                             {% elif 'azula' in prod.name|lower or prod.icon == 'leaf' %}🌿
-                            {% elif 'crayfish' in prod.name|lower or 'crilings' in prod.name|lower or prod.icon ==
-                            'shrimp' %}🦐
+                            {% elif 'crayfish' in prod.name|lower or 'crilings' in prod.name|lower or prod.icon == 'shrimp' %}🦐
                             {% elif prod.icon == 'box' or prod.icon == 'package' %}📦
                             {% elif prod.icon == 'water' %}💧
                             {% elif prod.icon == 'lab' %}🧪
@@ -320,8 +306,7 @@
                             <p class="text-xs text-[#a0ac96] font-mono mt-0.5">
                                 {% if prod.unit_price > 0 %}₱{{ prod.unit_price|floatformat:"-2" }}/pc{% endif %}
                                 {% if prod.unit_price > 0 and prod.price_per_kg > 0 %} • {% endif %}
-                                {% if prod.price_per_kg > 0 %}₱{{ prod.price_per_kg|floatformat:"-2" }}/{{
-                                prod.bulk_unit_display|default:'kg' }}{% endif %}
+                                {% if prod.price_per_kg > 0 %}₱{{ prod.price_per_kg|floatformat:"-2" }}/{{ prod.bulk_unit_display|default:'kg' }}{% endif %}
                             </p>
                         </div>
                         <div
@@ -358,8 +343,7 @@
                             class="featured-stock-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition-all {% if featured_product and featured_product.quantity_kg > 0 %}bg-[#cca43b]/15 border-[#cca43b]/40 text-[#cca43b]{% else %}bg-rose-500/15 border-rose-500/40 text-rose-400{% endif %}">
                             <span
                                 class="featured-stock-dot w-2 h-2 rounded-full {% if featured_product and featured_product.quantity_kg > 0 %}bg-[#cca43b]{% else %}bg-rose-400{% endif %}"></span>
-                            <span class="featured-stock-text">{% if featured_product and featured_product.quantity_kg >
-                                0 %}{{ featured_product.quantity_kg|floatformat:0 }} stock available{% else %}Out of
+                            <span class="featured-stock-text">{% if featured_product and featured_product.quantity_kg > 0 %}{{ featured_product.quantity_kg|floatformat:0 }} stock available{% else %}Out of
                                 Stock{% endif %}</span>
                         </span>
                     </div>
@@ -367,8 +351,7 @@
 
                 <p
                     class="featured-notes-text text-[#a0ac96] text-sm leading-relaxed max-w-[320px] font-medium border-l-2 border-[#cca43b]/40 pl-4 mt-4">
-                    {{ featured_product.notes|default:"One of our premium signatures, bred in our controlled ponds with
-                    organic feeds to ensure maximum flavor and quality." }}
+                    {{ featured_product.notes|default:"One of our premium signatures, bred in our controlled ponds with organic feeds to ensure maximum flavor and quality." }}
                 </p>
 
                 <div class="pt-4 space-y-5">
@@ -393,8 +376,7 @@
                                 Piece (pc)</button>
                             <button type="button" onclick="setPricingUnit('kg')"
                                 class="btn-unit-kg desktop-btn-unit-kg {% if featured_product.price_per_kg <= 0 %}hidden{% endif %} {% if featured_product.unit_price <= 0 and featured_product.price_per_kg > 0 %}bg-[#cca43b] text-[#01140e] font-black{% else %}border border-[#cca43b]/30 text-[#a0ac96] font-bold{% endif %} px-4 py-2 rounded-lg text-[11px] uppercase tracking-wider hover:bg-white/5 transition-all cursor-pointer">By
-                                <span class="btn-bulk-unit-text">{{ featured_product.bulk_unit_display|default:'kg'
-                                    }}</span></button>
+                                <span class="btn-bulk-unit-text">{{ featured_product.bulk_unit_display|default:'kg' }}</span></button>
                         </div>
                     </div>
 
@@ -403,13 +385,11 @@
                         <p class="text-white font-bold text-sm tracking-wide">Price:</p>
                         <p class="featured-price-text text-4xl font-black text-[#cca43b] leading-none font-mono">
                             {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
-                            {% elif featured_product.price_per_kg > 0 %}₱{{
-                            featured_product.price_per_kg|floatformat:"-2" }}
+                            {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                             {% else %}₱0{% endif %}
                         </p>
                         <span class="featured-unit-label-text text-sm font-bold text-[#a0ac96]">
-                            {% if featured_product.unit_price > 0 %}/ pc{% elif featured_product.price_per_kg > 0 %}/ {{
-                            featured_product.bulk_unit_display|default:'kg' }}{% else %}/ pc{% endif %}
+                            {% if featured_product.unit_price > 0 %}/ pc{% elif featured_product.price_per_kg > 0 %}/ {{ featured_product.bulk_unit_display|default:'kg' }}{% else %}/ pc{% endif %}
                         </span>
                     </div>
 
@@ -417,9 +397,8 @@
                     <div class="flex items-center gap-4 pt-1 max-w-[380px]">
                         <div class="flex items-center gap-3">
                             <p class="featured-quantity-label text-white font-bold text-sm tracking-wide">
-                                {% if featured_product.unit_price <= 0 and featured_product.price_per_kg> 0 %}Quantity
-                                    ({{ featured_product.bulk_unit_display|default:'kg' }}):{% else %}Quantity (pcs):{%
-                                    endif %}
+                                {% if featured_product.unit_price <= 0 and featured_product.price_per_kg > 0 %}Quantity
+                                    ({{ featured_product.bulk_unit_display|default:'kg' }}):{% else %}Quantity (pcs):{% endif %}
                             </p>
                             <div
                                 class="flex items-center bg-black/60 border border-white/20 rounded-xl overflow-hidden h-11 w-28">
@@ -440,8 +419,7 @@
                         <p class="text-white font-bold text-sm tracking-wide">Total Price:</p>
                         <p class="featured-total-price text-2xl font-black text-[#cca43b] leading-none font-mono">
                             {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
-                            {% elif featured_product.price_per_kg > 0 %}₱{{
-                            featured_product.price_per_kg|floatformat:"-2" }}
+                            {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                             {% else %}₱0{% endif %}
                         </p>
                     </div>
@@ -450,14 +428,11 @@
                     <div class="pt-2 max-w-[340px]">
                         <button onclick="openCustomerOrderWithProduct('{{ featured_product.id }}')"
                             class="featured-order-btn w-full bg-[#cca43b] hover:bg-white active:scale-[0.99] disabled:opacity-40 text-[#01140e] rounded-2xl h-14 font-black text-sm uppercase tracking-[0.15em] flex items-center justify-between px-6 shadow-lg shadow-[#cca43b]/20 transition-all cursor-pointer"
-                            {% if not featured_product or featured_product.quantity_kg <=0 %}disabled{% endif %}>
-                            <span class="featured-order-text">{% if featured_product and featured_product.quantity_kg >
-                                0 %}Add to Cart{% else %}Out of Stock{% endif %}</span>
+                            {% if not featured_product or featured_product.quantity_kg <= 0 %}disabled{% endif %}>
+                            <span class="featured-order-text">{% if featured_product and featured_product.quantity_kg > 0 %}Add to Cart{% else %}Out of Stock{% endif %}</span>
                             <span class="featured-total-price font-mono font-bold text-sm">
-                                {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2"
-                                }}
-                                {% elif featured_product.price_per_kg > 0 %}₱{{
-                                featured_product.price_per_kg|floatformat:"-2" }}
+                                {% if featured_product.unit_price > 0 %}₱{{ featured_product.unit_price|floatformat:"-2" }}
+                                {% elif featured_product.price_per_kg > 0 %}₱{{ featured_product.price_per_kg|floatformat:"-2" }}
                                 {% else %}₱0{% endif %}
                             </span>
                         </button>
@@ -520,8 +495,7 @@
                             class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-2xl overflow-hidden shrink-0">
                             {% if 'superworm' in prod.name|lower or prod.icon == 'worm' or prod.icon == 'bug' %}🪱
                             {% elif 'azula' in prod.name|lower or prod.icon == 'leaf' %}🌿
-                            {% elif 'crayfish' in prod.name|lower or 'crilings' in prod.name|lower or prod.icon ==
-                            'shrimp' %}🦐
+                            {% elif 'crayfish' in prod.name|lower or 'crilings' in prod.name|lower or prod.icon == 'shrimp' %}🦐
                             {% elif prod.icon == 'box' or prod.icon == 'package' %}📦
                             {% elif prod.icon == 'water' %}💧
                             {% elif prod.icon == 'lab' %}🧪
@@ -542,9 +516,8 @@
                             <p class="text-xs text-[#a0ac96] mt-0.5 font-mono">
                                 {% if prod.unit_price > 0 %}₱{{ prod.unit_price|floatformat:"-2" }}/pc{% endif %}
                                 {% if prod.unit_price > 0 and prod.price_per_kg > 0 %} • {% endif %}
-                                {% if prod.price_per_kg > 0 %}₱{{ prod.price_per_kg|floatformat:"-2" }}/{{
-                                prod.bulk_unit_display|default:'kg' }}{% endif %}
-                                {% if prod.unit_price <= 0 and prod.price_per_kg <=0 %}₱0{% endif %} </p>
+                                {% if prod.price_per_kg > 0 %}₱{{ prod.price_per_kg|floatformat:"-2" }}/{{ prod.bulk_unit_display|default:'kg' }}{% endif %}
+                                {% if prod.unit_price <= 0 and prod.price_per_kg <= 0 %}₱0{% endif %} </p>
                         </div>
                         <div class="text-white/20 group-hover:text-[#cca43b] group-hover:translate-x-1 transition-all">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -694,8 +667,7 @@
                                             {{ order.product.name }}</h4>
                                         <div class="flex items-center gap-1.5 sm:gap-2 mt-1.5 flex-wrap">
                                             <span
-                                                class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#cca43b] bg-[#cca43b]/15 border border-[#cca43b]/30 px-2 sm:px-2.5 py-0.5 rounded-full">{{
-                                                order.get_status_display }}</span>
+                                                class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#cca43b] bg-[#cca43b]/15 border border-[#cca43b]/30 px-2 sm:px-2.5 py-0.5 rounded-full">{{ order.get_status_display }}</span>
                                             {% if order.delivery_address|upper == "PICKUP" %}
                                             <button type="button"
                                                 onclick="toggleCartItemDeliveryMethod('{{ order.id }}')"
@@ -742,17 +714,12 @@
                                             </div>
                                             <span
                                                 class="text-[10px] font-black text-[#cca43b] uppercase tracking-wider bg-[#cca43b]/10 border border-[#cca43b]/20 px-2.5 py-1.5 rounded-xl h-[38px] flex items-center justify-center">
-                                                {% if '[KG]' in order.notes %}{{
-                                                order.product.bulk_unit_display|default:'kg' }}{% else %}pcs{% endif %}
+                                                {% if '[KG]' in order.notes %}{{ order.product.bulk_unit_display|default:'kg' }}{% else %}pcs{% endif %}
                                             </span>
                                         </div>
                                         <span class="hidden item-unit-price">{{ order.price_per_kg }}</span>
                                         {% else %}
-                                        <p class="font-black text-base text-white mt-1">{{
-                                            order.quantity_kg|floatformat:0 }} <span class="text-xs text-[#cca43b]">{%
-                                                if '[KG]' in order.notes %}{{
-                                                order.product.bulk_unit_display|default:'kg' }}{% else %}pcs{% endif
-                                                %}</span></p>
+                                        <p class="font-black text-base text-white mt-1">{{ order.quantity_kg|floatformat:0 }} <span class="text-xs text-[#cca43b]">{% if '[KG]' in order.notes %}{{ order.product.bulk_unit_display|default:'kg' }}{% else %}pcs{% endif %}</span></p>
                                         {% endif %}
                                     </div>
 
@@ -765,8 +732,7 @@
                                             <p
                                                 class="font-black text-xl sm:text-2xl text-white font-mono tracking-tight flex items-baseline justify-end gap-1">
                                                 <span class="text-sm font-bold text-[#cca43b]">₱</span><span
-                                                    id="item-subtotal-{{ order.id }}">{{
-                                                    order.total_amount|floatformat:0 }}</span>
+                                                    id="item-subtotal-{{ order.id }}">{{ order.total_amount|floatformat:0 }}</span>
                                             </p>
                                         </div>
                                     </div>
@@ -1965,8 +1931,7 @@
                         <div>
                             <p class="text-[9px] uppercase font-black tracking-widest text-[#cca43b]">Delivery Address
                             </p>
-                            <p class="font-bold text-white text-base mt-1">{{ customer.address|default:"No address
-                                provided" }}</p>
+                            <p class="font-bold text-white text-base mt-1">{{ customer.address|default:"No address provided" }}</p>
                         </div>
                     </div>
                     {% if customer.map_latitude and customer.map_longitude %}
@@ -1984,11 +1949,9 @@
                         <!-- Group Header: Order #, Badges & Date -->
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-xs font-mono font-bold text-[#cca43b]">#{{ group.order_number
-                                    }}</span>
+                                <span class="text-xs font-mono font-bold text-[#cca43b]">#{{ group.order_number }}</span>
                                 <span
-                                    class="text-[10px] font-black uppercase tracking-wider text-[#01140e] bg-[#cca43b] px-2.5 py-0.5 rounded-full">{{
-                                    group.status_display }}</span>
+                                    class="text-[10px] font-black uppercase tracking-wider text-[#01140e] bg-[#cca43b] px-2.5 py-0.5 rounded-full">{{ group.status_display }}</span>
                                 <span
                                     class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full {% if group.payment_status == 'paid' %}bg-emerald-500/20 text-emerald-400 border border-emerald-500/30{% else %}bg-amber-500/20 text-amber-400 border border-amber-500/30{% endif %}">
                                     {{ group.payment_status_display }}
@@ -2004,8 +1967,7 @@
                             <div class="flex items-center justify-between text-sm pt-2 first:pt-0">
                                 <div class="flex items-center gap-2">
                                     <span class="font-bold text-white">{{ item.product_name }}</span>
-                                    <span class="text-xs text-[#a0ac96]">({{ item.quantity|floatformat:0 }} {{ item.unit
-                                        }} @ ₱{{ item.price_per_unit|floatformat:0 }}/{{ item.unit }})</span>
+                                    <span class="text-xs text-[#a0ac96]">({{ item.quantity|floatformat:0 }} {{ item.unit }} @ ₱{{ item.price_per_unit|floatformat:0 }}/{{ item.unit }})</span>
                                 </div>
                                 <span class="font-bold text-stone-200">₱{{ item.subtotal|floatformat:2 }}</span>
                             </div>
@@ -2018,8 +1980,7 @@
                             <div>
                                 <span class="text-[10px] font-bold text-[#a0ac96] uppercase tracking-wider block">Total
                                     Amount</span>
-                                <span class="font-black text-2xl text-[#cca43b]">₱{{ group.total_amount|floatformat:2
-                                    }}</span>
+                                <span class="font-black text-2xl text-[#cca43b]">₱{{ group.total_amount|floatformat:2 }}</span>
                             </div>
                             <!-- Clean receipt data block: no inline attribute syntax errors -->
                             <script id="receipt-data-{{ group.order_number }}" type="application/json">
@@ -4021,13 +3982,11 @@
         <div class="rounded-2xl border border-[#007DFE]/30 from-[#005bb7]/20 p-4 space-y-2">
             <div class="flex items-center justify-between text-xs">
                 <span class="text-[#a0ac96] uppercase tracking-wider text-[10px] font-bold">Merchant:</span>
-                <span class="text-white font-bold">{{ payment_settings.gcash_name|default:'SILAY SUPERWORM & CRAYFISH'
-                    }}</span>
+                <span class="text-white font-bold">{{ payment_settings.gcash_name|default:'SILAY SUPERWORM & CRAYFISH' }}</span>
             </div>
             <div class="flex items-center justify-between text-xs">
                 <span class="text-[#a0ac96] uppercase tracking-wider text-[10px] font-bold">Recipient No:</span>
-                <span class="font-mono text-[#007DFE] font-bold">{{ payment_settings.gcash_number|default:'09171234567'
-                    }}</span>
+                <span class="font-mono text-[#007DFE] font-bold">{{ payment_settings.gcash_number|default:'09171234567' }}</span>
             </div>
             <div class="border-t border-white/10 pt-2 flex items-center justify-between">
                 <span class="text-xs uppercase tracking-wider font-black text-white">Amount to Pay:</span>
@@ -4135,8 +4094,7 @@
             </div>
             <div class="space-y-1">
                 <h4 class="text-lg font-black text-white uppercase tracking-wider">Payment Successful!</h4>
-                <p class="text-xs text-[#a0ac96]">Paid to {{ payment_settings.gcash_name|default:'SILAY SUPERWORM &
-                    CRAYFISH' }}</p>
+                <p class="text-xs text-[#a0ac96]">Paid to {{ payment_settings.gcash_name|default:'SILAY SUPERWORM & CRAYFISH' }}</p>
                 <p class="text-[11px] font-mono text-emerald-400 font-bold mt-2" id="gcash-success-ref">Ref:
                     GCASH-00000000</p>
             </div>
