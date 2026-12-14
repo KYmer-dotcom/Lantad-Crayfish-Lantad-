@@ -135,7 +135,18 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 _db_url = os.environ.get('DATABASE_URL', '')
-if os.environ.get('USE_SQLITE') == 'True' or 'dpg-da7t20rbo2fs73c3t7qg-a' in _db_url:
+_use_sqlite = os.environ.get('USE_SQLITE') == 'True'
+if not _use_sqlite and _db_url:
+    try:
+        import socket
+        from urllib.parse import urlparse
+        _db_host = urlparse(_db_url).hostname
+        if _db_host:
+            socket.getaddrinfo(_db_host, None)
+    except Exception:
+        _use_sqlite = True
+
+if _use_sqlite:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
